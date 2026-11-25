@@ -13,9 +13,9 @@
 <script>
 // ── App Store link ─────────────────────────────────────────────────────────
 // Every "Get the app" link on the site points at theeat.app/ios, so the store
-// URL lives in exactly one place. Set it once Apple approves the app; until
-// then this page explains the app is on its way.
-var APP_STORE_URL = "";
+// URL lives in exactly one place. No country in the path, so Apple opens each
+// visitor's own storefront. The page below only shows if the redirect is blocked.
+var APP_STORE_URL = "https://apps.apple.com/app/eat-plan-shop-cook/id6776474228";
 if (APP_STORE_URL) location.replace(APP_STORE_URL);
 </script>
 <style>
@@ -36,9 +36,9 @@ html,body{height:100%}body{display:flex;flex-direction:column;min-height:100vh;o
 </div></header>
 <script type="module" src="nav.js?v=3"></script>
 <main class="one"><section class="wrap">
-<h1>Eat for iPhone is on its way<span class="dot">.</span></h1>
-<p class="lede">The app is with Apple for review. Subscribe on the web now and your plan will be waiting when you sign in on your phone.</p>
-<div class="cta" style="justify-content:flex-start"><a class="btn btn-dark btn-lg" href="pricing.html">See plans</a><a class="btn btn-ghost btn-lg" href="index.html">Back home</a></div>
+<h1>Eat is on the App Store<span class="dot">.</span></h1>
+<p class="lede">Taking you to the App Store. If nothing happens, use the button below.</p>
+<div class="cta" style="justify-content:flex-start"><a class="btn btn-dark btn-lg" href="https://apps.apple.com/app/eat-plan-shop-cook/id6776474228">Get the app</a><a class="btn btn-ghost btn-lg" href="index.html">Back home</a></div>
 </section></main>
 <div class="wrap one-foot"><nav class="one-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="cookies.html">Cookies</a><a href="contact.html">Contact</a><span>© 2026 Eat</span></nav></div>
 <script src="mobile.js"></script>
