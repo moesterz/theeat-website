@@ -6,17 +6,16 @@ facts do not change.
 
 ## Plans & prices (must match the app)
 
-| Plan | Monthly | Annual (app) | Annual (old site) ⚠️ | Status |
+| Plan | Monthly (GBP/USD/SAR) | Annual (GBP/USD/SAR) | Trial | Stripe price ids (monthly, annual) |
 |---|---|---|---|---|
-| Free | £0 | — | — | 1 plan generation, full result preview |
-| **Solo** | **£4.99/mo** | £41.99/yr | £49.90/yr | Live · 7-day free trial |
-| **Power** | **£9.99/mo** | £83.99/yr | £99.90/yr | Live |
-| Household | £14.99/mo | £125.99/yr | — | "Coming soon" |
-| Lux | £20.00/mo | £167.99/yr | — | "Coming soon" |
+| Free | 0 | | | one plan generation |
+| **Solo** | 4.99 / 4.99 / 19.99 | 49.99 / 49.99 / 199.99 | 7 days, once | env STRIPE_PRICE_SOLO_* |
+| **Power** | 9.99 / 9.99 / 39.99 | 99.99 / 99.99 / 399.99 | none | env STRIPE_PRICE_POWER_* |
+| **Household** | 14.99 / 14.99 / 59.99 | 125.99 / 129.99 / 599.99 | none | price_1UgOexRlQjDp9dckwws4Xzl1, price_1UgOeyRlQjDp9dckCFkKOMiz |
+| **Lux** | 19.99 / 19.99 / 89.99 | 167.99 / 179.99 / 799.99 | none | price_1UgOeyRlQjDp9dckJ4vhjHXp, price_1UgOezRlQjDp9dckMEqvkdQx |
 
-⚠️ Annual prices DIFFER between the app (30% off) and the old site (~17% off).
-Pick one before launch; whichever wins must also match the Stripe annual Price
-objects (`STRIPE_PRICE_SOLO_ANNUAL` / `STRIPE_PRICE_POWER_ANNUAL` in the worker).
+Web prices match the App Store exactly (27 Nov 2026). `prices.js` is the one table on the site.
+Household and Lux price ids are written into the worker (`householdPrice` / `luxPrice`), overridable by env vars.
 
 Currency: site auto-localises via `currency.js` + worker `/geo`
 (gbp/usd/…); show the symbol the visitor's region uses.
@@ -84,7 +83,7 @@ Premium ingredient sourcing
 2. Do I need to be a confident cook?
 3. Can Eat handle my diet and allergies?
 4. Is there a free trial?  (Solo: 7 days, cancel anytime)
-5. What's the difference between Solo and Power?
+5. What's the difference between the plans?
 6. Can I change or cancel my plan?
 7. How does the shopping list work?  (17 stores, cheapest per item, totals)
 8. Which devices does Eat support?  (iPhone; web for account/billing)

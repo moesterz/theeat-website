@@ -8,7 +8,7 @@
 <link rel="icon" href="icon-solo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=5">
 <script src="theme.js"></script>
 <style>
 html,body{height:100%}body{display:flex;flex-direction:column;min-height:100vh;overflow:hidden}
@@ -30,7 +30,7 @@ html,body{height:100%}body{display:flex;flex-direction:column;min-height:100vh;o
 @media (max-width:820px){body{overflow:auto}.fq{grid-template-columns:1fr;gap:28px;align-items:start}.topics{flex-direction:row;flex-wrap:wrap}}
 /*m*/@media (max-width:760px){.fq{grid-template-columns:1fr;gap:20px;align-items:start;padding:20px 0 0;overflow:visible}.fq h1{font-size:34px}.topics{flex-direction:row;flex-wrap:wrap;gap:6px;margin-top:18px}.topics button{padding:9px 14px;font-size:14px;background:var(--card);box-shadow:0 1px 0 var(--line);color:var(--mid)}.topics button[aria-selected="true"]{background:var(--ink);color:#fff}.more{margin-top:8px}.qa summary{padding:14px 16px;font-size:15px}.qa .a{padding:0 16px 16px;font-size:14.5px}}
 </style>
-<script src="favicon.js"></script>
+<script src="favicon.js?v=2"></script>
 <script>
 document.addEventListener("DOMContentLoaded",()=>{
 const tabs=[...document.querySelectorAll(".topics button")],groups=[...document.querySelectorAll(".group")];
@@ -47,7 +47,7 @@ document.querySelectorAll(".qa").forEach(d=>d.addEventListener("toggle",()=>{if(
 <nav class="links"><a href="pricing.html">Pricing</a><a href="faq.html" aria-current="page">FAQ</a><a href="contact.html">Contact</a></nav>
 <div class="actions"><a class="btn btn-ghost" href="signin.html">Sign in</a><a class="btn btn-dark" href="https://theeat.app/ios">Get the app</a></div>
 </div></header>
-<script type="module" src="nav.js?v=3"></script>
+<script type="module" src="nav.js?v=4"></script>
 <main class="fq">
 <div>
 <h1>Questions<span class="dot">.</span></h1>
@@ -61,14 +61,15 @@ document.querySelectorAll(".qa").forEach(d=>d.addEventListener("toggle",()=>{if(
 </div>
 <div class="list">
 <div class="group" id="plans">
-<details class="qa" open><summary>What's the difference between Solo and Power?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">Solo is the full planner: unlimited weekly plans, a shopping list split by store with live prices, meal swaps, favourites and nutrient targeting. Power adds logging and imports: photograph a meal for its macros, scan barcodes, and import recipes from any link.</div></details>
-<details class="qa"><summary>Is there a free trial?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">Solo starts with a 7-day free trial, once per account. Cancel before it ends and you pay nothing. Power is billed on the day you subscribe. Without a subscription you can still build one full plan to see how Eat works.</div></details>
-<details class="qa"><summary>Can I switch plans?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">Yes. Upgrade to Power from your account and it applies straight away. To move to yearly billing or back to Solo, use the billing page linked from your account.</div></details>
+<details class="qa" open><summary>What's the difference between the plans?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">Solo is the full planner: unlimited weekly plans, a shopping list split by store with live prices, meal swaps, favourites and nutrient targeting. Power adds logging and imports: photograph a meal for its macros, scan barcodes, import recipes from any link, and batch cook. Household plans one week for up to six people, portioned for each of them, with kids' versions of the same dish and one combined shopping list. Lux adds a pairing and plating notes for your meals, and Occasions: a full menu for a dinner party, date night or Sunday lunch. Each plan includes the ones before it.</div></details>
+<details class="qa"><summary>Is there a free trial?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">Solo starts with a 7-day free trial, once per account. Cancel before it ends and you pay nothing. Power, Household and Lux are billed on the day you subscribe. Without a subscription you can still build one full plan to see how Eat works.</div></details>
+<details class="qa"><summary>Can I switch plans?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">Yes. Pick a plan on the pricing page while signed in. Upgrades apply straight away and you pay the difference; a move to a lower plan happens at your next renewal, with nothing to pay. Yearly billing is a button on your account page.</div></details>
+<details class="qa"><summary>Does everyone in a Household need an account?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">No. The person who holds the plan adds everyone else as a profile in the app: up to six people, adults with their own targets and children with their own plates. Children never see calories.</div></details>
 <details class="qa"><summary>How do I cancel?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">Web subscriptions: open your account and choose Cancel. App Store subscriptions: Settings, your name, Subscriptions on your iPhone. Either way you keep access until the end of the period you've paid for.</div></details>
 </div>
 <div class="group" id="app">
 <details class="qa" open><summary>How does Eat build my week?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">You answer nine short questions: your body and goal, how active you are, what you like, what you avoid, your kitchen, what you're craving, where you shop and your weekly budget. Eat sets your calories and macros, then builds seven days of meals, a prep day and a priced shopping list that fits the budget.</div></details>
-<details class="qa"><summary>Which supermarkets do you support?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">UK: Tesco, Sainsbury's, Asda, Morrisons, Waitrose, Aldi, Lidl, Co-op, M&amp;S and Costco. US: Walmart, Target, Kroger, Aldi and Trader Joe's. UAE: Carrefour. Saudi Arabia: Danube. Pick two and Eat chooses the cheaper store for each item.</div></details>
+<details class="qa"><summary>Which supermarkets do you support?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">UK: Tesco, Sainsbury's, Asda, Morrisons, Waitrose, Aldi, Lidl, Co-op, M&amp;S and Costco. US: Walmart, Target, Kroger, Aldi and Trader Joe's. UAE: Carrefour. Saudi Arabia: Danube. Pick the ones you use and every item is priced at your favourite stores.</div></details>
 <details class="qa"><summary>How accurate are the prices?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">They're real shelf prices, refreshed daily, and the list shows the product name exactly as the store lists it. Prices can still move between our check and your shop, so treat the total as a close estimate.</div></details>
 <details class="qa"><summary>Can I change my goal or tastes on the website?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a">Meals, goals, tastes and stores live in the app. The website handles your account, your profile photo and your subscription.</div></details>
 </div>

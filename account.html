@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-solo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=5">
 <script src="theme.js"></script>
 <style>
 html,body{height:100%}body{display:flex;flex-direction:column;min-height:100vh;overflow:hidden}
@@ -44,8 +44,8 @@ html,body{height:100%}body{display:flex;flex-direction:column;min-height:100vh;o
 @media (max-width:760px){body{overflow:auto}.grid{grid-template-columns:1fr}.grid .sub-blk{grid-row:auto}.devices{grid-column:auto}.devices>div{flex-direction:column;gap:10px}}
 /*m*/@media (max-width:760px){.acct{justify-content:flex-start;padding:20px 0 0;overflow:visible}.hello{margin:0 0 20px;align-items:flex-start}.hello h1{font-size:34px}.grid{grid-template-columns:1fr;gap:12px}.grid .sub-blk{grid-row:auto}.devices{grid-column:auto}.devices>div{flex-direction:column;gap:12px}.blk{padding:18px}.ctas .btn-sub{flex:1 1 auto;justify-content:center}.ledger .big{font-size:44px}}
 </style>
-<script src="favicon.js"></script>
-<script src="prices.js"></script>
+<script src="favicon.js?v=2"></script>
+<script src="prices.js?v=2"></script>
 </head>
 <body>
 <header class="nav"><div class="wrap bar">
@@ -53,14 +53,14 @@ html,body{height:100%}body{display:flex;flex-direction:column;min-height:100vh;o
 <nav class="links"><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
 <div class="actions"><a class="btn btn-ghost" href="signin.html">Sign in</a></div>
 </div></header>
-<script type="module" src="nav.js?v=3"></script>
+<script type="module" src="nav.js?v=4"></script>
 <main class="acct" style="visibility:hidden" id="main">
 <div class="hello"><div><h1>Hi, <span id="who"></span><span class="dot">.</span></h1><p class="sub">Your subscription and account. Meals, goals and tastes live in the app.</p></div><button class="btn-sub" id="out">Sign out</button></div>
 <div class="grid">
 <section class="blk sub-blk"><header><h2>Subscription</h2><span class="status" id="status"></span></header>
 <div class="planline"><img src="icon-solo.png" alt="" data-plan-icon id="pico"><div><div class="n" id="pn">Eat Solo</div><div class="p" id="pp"></div></div></div>
 <div><div class="row"><span class="k">Billing</span><span class="v" id="billing">Managed securely by Stripe</span></div><div class="row" id="pendrow" hidden><span class="k">Next renewal</span><span class="v" id="pend"></span></div></div>
-<div class="ctas"><a class="btn-sub primary" id="swap" href="checkout.html?plan=power">Upgrade to Power</a><button class="btn-sub" id="yearly">Yearly billing</button><button class="btn-sub" id="card">Update card</button><button class="btn-sub danger" id="cancel">Cancel</button></div>
+<div class="ctas"><a class="btn-sub primary" id="swap" href="pricing.html">Change plan</a><button class="btn-sub" id="yearly">Yearly billing</button><button class="btn-sub" id="card">Update card</button><button class="btn-sub danger" id="cancel">Cancel</button></div>
 </section>
 <section class="blk"><header><h2>Profile</h2><a href="profile.html">Edit</a></header>
 <div class="me"><span class="me-av" id="meav"><span id="meavl">E</span></span><div><div class="me-n" id="meName"></div><div class="me-e" id="meEmail"></div></div></div>
@@ -84,7 +84,7 @@ html,body{height:100%}body{display:flex;flex-direction:column;min-height:100vh;o
 
 <script type="module">
 import { auth, WORKER } from "./firebase-init.js";
-import { onUser, applyPower, writeCache, fetchStatus, toCache, paintNav } from "./nav.js?v=3";
+import { onUser, applyPlan, writeCache, fetchStatus, toCache, paintNav } from "./nav.js?v=4";
 import { signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
 const $ = id => document.getElementById(id);
 const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
@@ -94,21 +94,22 @@ const toast = m => { $("toast").textContent = m; $("toast").classList.add("on");
 const q = new URLSearchParams(location.search);
 
 function paintSub(s) {
-  const active = !!(s && s.active), power = active && s.tier === "power", web = active && s.source !== "referral";
-  applyPower(power);
+  const NAME = { solo: "Solo", power: "Power", household: "Household", lux: "Lux" };
+  const active = !!(s && s.active), tier = active && NAME[s.tier] ? s.tier : "solo", web = active && s.source !== "referral";
+  applyPlan(active ? tier : "solo");
   const endMs = s && s.currentPeriodEnd ? s.currentPeriodEnd * 1000 : 0;
   if (active) {
-    $("pn").textContent = "Eat " + (power ? "Power" : "Solo");
+    $("pn").textContent = "Eat " + NAME[tier];
     const per = s.period === "annual" ? "yr" : "mo";
-    $("pp").textContent = web ? (window.EatPrices ? EatPrices.fmt(EatPrices.price(power ? "power" : "solo", per)) + (per === "yr" ? " a year" : " a month") + ", billed on the web" : "Billed on the web") : "Free week from a friend";
+    $("pp").textContent = web ? (window.EatPrices ? EatPrices.fmt(EatPrices.price(tier, per)) + (per === "yr" ? " a year" : " a month") + ", billed on the web" : "Billed on the web") : "Free week from a friend";
     $("status").innerHTML = s.cancelAtPeriodEnd ? "Ends <b>" + fd(endMs) + "</b>" : (endMs ? "Renews <b>" + fd(endMs) + "</b>" : "<b>Active</b>");
     $("billing").textContent = web ? "Managed securely by Stripe" : "No card on file";
     // scheduled downgrade
-    if (s.pendingTier) { $("pendrow").hidden = false; $("pend").innerHTML = "Switches to Eat " + cap(s.pendingTier) + " on " + fd(s.pendingAt) + " · <a id=\"undo\">Keep " + (power ? "Power" : "Solo") + "</a>"; $("undo").onclick = undo; }
+    if (s.pendingTier) { $("pendrow").hidden = false; $("pend").innerHTML = "Switches to Eat " + cap(s.pendingTier) + " on " + fd(s.pendingAt) + " · <a id=\"undo\">Keep " + NAME[tier] + "</a>"; $("undo").onclick = undo; }
     else $("pendrow").hidden = true;
     $("swap").hidden = false;
-    if (power) { $("swap").textContent = "Switch to Solo"; $("swap").href = "checkout.html?plan=solo"; $("swap").classList.remove("primary"); if (s.pendingTier === "solo") $("swap").hidden = true; }
-    else { $("swap").textContent = "Upgrade to Power"; $("swap").href = "checkout.html?plan=power"; $("swap").classList.add("primary"); }
+    // Every plan change starts on the pricing page, which shows Upgrade / Switch against the plan held
+    $("swap").textContent = tier === "lux" ? "Change plan" : "Upgrade or change plan"; $("swap").href = "pricing.html"; $("swap").classList.toggle("primary", tier !== "lux");
     $("yearly").hidden = !web || s.period === "annual"; $("card").hidden = $("cancel").hidden = !web;
   } else {
     $("pn").textContent = "Free"; $("pp").textContent = "No web subscription"; $("status").textContent = "";
@@ -133,8 +134,9 @@ onUser(async (u, s) => {
   requestAnimationFrame(() => requestAnimationFrame(() => { $("bar").style.width = Math.min(100, weeks / 52 * 100) + "%"; }));
   $("pwreset").hidden = !(u.providerData || []).some(p => p.providerId === "password");
   paintSub(s); $("main").style.visibility = "visible";
-  if (q.get("upgraded")) toast("Upgraded to Power. It's live in the app now.");
-  if (q.get("scheduled")) toast("Switch to Solo scheduled for your next renewal.");
+  const PN = { solo: "Solo", power: "Power", household: "Household", lux: "Lux" };
+  if (q.get("upgraded")) toast("Upgraded to " + (PN[q.get("upgraded")] || "your new plan") + ". It's live in the app now.");
+  if (q.get("scheduled")) toast("Switch to " + (PN[q.get("scheduled")] || "your new plan") + " scheduled for your next renewal.");
   if (q.get("err")) toast("Couldn't change your plan. Try again or contact us.");
   // Just paid on Stripe? The webhook can land a few seconds after the redirect.
   if (q.get("paid") && !(s && s.active)) { for (let i = 0; i < 6 && !(s && s.active); i++) { await new Promise(r => setTimeout(r, 2500)); s = await fetchStatus(u); } const a = toCache(u, s); writeCache(a); paintNav(a); paintSub(s); if (s && s.active) toast("You're subscribed. Sign in on your iPhone and it's there."); }

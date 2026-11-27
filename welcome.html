@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-solo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=5">
 <script src="theme.js"></script>
 <style>
 html,body{height:100%}body{display:flex;flex-direction:column;min-height:100vh;overflow:hidden}
@@ -23,7 +23,7 @@ html,body{height:100%}body{display:flex;flex-direction:column;min-height:100vh;o
 .one-foot{margin-top:0;padding:16px 0 20px;flex:none}
 @media (max-width:760px){body{overflow:auto}.wl{justify-content:flex-start;padding-top:8vh}.wl .cta{flex-direction:column}.wl .cta .btn{width:100%}}
 </style>
-<script src="favicon.js"></script>
+<script src="favicon.js?v=2"></script>
 </head>
 <body>
 <header class="nav"><div class="wrap bar">
@@ -31,7 +31,7 @@ html,body{height:100%}body{display:flex;flex-direction:column;min-height:100vh;o
 <nav class="links"><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
 <div class="actions"><a class="btn btn-ghost" href="signin.html">Sign in</a></div>
 </div></header>
-<script type="module" src="nav.js?v=3"></script>
+<script type="module" src="nav.js?v=4"></script>
 <main class="wl">
 <span class="pill-plan" id="pill"><img src="icon-solo.png" alt="" id="pill-ico"><span id="pill-txt">Setting up your plan</span></span>
 <h1>You're in<span class="dot">.</span></h1>
@@ -46,13 +46,14 @@ html,body{height:100%}body{display:flex;flex-direction:column;min-height:100vh;o
 <div class="wrap one-foot"><nav class="one-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="cookies.html">Cookies</a><a href="contact.html">Contact</a><span>© 2026 Eat</span></nav></div>
 <script src="mobile.js"></script>
 <script type="module">
-import { onUser, fetchStatus, toCache, writeCache, paintNav, applyPower } from "./nav.js?v=3";
+import { onUser, fetchStatus, toCache, writeCache, paintNav, applyPlan } from "./nav.js?v=4";
 const $ = id => document.getElementById(id);
 const paint = s => {
-  const power = s && s.active && s.tier === "power";
-  applyPower(!!power);
-  $("pill-ico").src = power ? "icon-power.png" : "icon-solo.png";
-  $("pill-txt").textContent = s && s.active ? ("Eat " + (power ? "Power" : "Solo") + " is active") : "Finishing your payment";
+  const NAME = { solo: "Solo", power: "Power", household: "Household", lux: "Lux" };
+  const tier = s && s.active && NAME[s.tier] ? s.tier : "solo";
+  applyPlan(tier);
+  $("pill-ico").src = "icon-" + tier + ".png";
+  $("pill-txt").textContent = s && s.active ? ("Eat " + NAME[tier] + " is active") : "Finishing your payment";
 };
 onUser(async (u, s) => {
   if (!u) return;

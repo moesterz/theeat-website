@@ -6,9 +6,9 @@
 (function () {
   var WORKER = "https://eat-claude-proxy.mohammed-alsafwani.workers.dev";
   var P = {
-    gbp: { sym: "£",    mo: { solo: 4.99,  power: 9.99  }, yr: { solo: 49.99,  power: 99.99  } },
-    usd: { sym: "$",    mo: { solo: 4.99,  power: 9.99  }, yr: { solo: 49.99,  power: 99.99  } },
-    sar: { sym: "SAR ", mo: { solo: 19.99, power: 39.99 }, yr: { solo: 199.99, power: 399.99 } },
+    gbp: { sym: "£",    mo: { solo: 4.99,  power: 9.99,  household: 14.99, lux: 19.99 }, yr: { solo: 49.99,  power: 99.99,  household: 125.99, lux: 167.99 } },
+    usd: { sym: "$",    mo: { solo: 4.99,  power: 9.99,  household: 14.99, lux: 19.99 }, yr: { solo: 49.99,  power: 99.99,  household: 129.99, lux: 179.99 } },
+    sar: { sym: "SAR ", mo: { solo: 19.99, power: 39.99, household: 59.99, lux: 89.99 }, yr: { solo: 199.99, power: 399.99, household: 599.99, lux: 799.99 } },
   };
   var cur = "gbp";
   try { cur = localStorage.getItem("eat_cur") || "gbp"; } catch (e) {}

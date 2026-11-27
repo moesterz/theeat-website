@@ -1,5 +1,5 @@
 /* nav.js — signed-in chrome for every page.
-   Paints the nav avatar + Power accent from a small cache instantly (no flash),
+   Paints the nav avatar + plan accent from a small cache instantly (no flash),
    then reconciles with the real Firebase session + subscription tier.
    The cache (localStorage "eat.account") is written ONLY from a verified
    Firebase session; it never grants anything — entitlement is always re-checked
@@ -14,19 +14,24 @@ export function readCache() {
 }
 export function writeCache(a) {
   try { a ? localStorage.setItem(CACHE, JSON.stringify(a)) : localStorage.removeItem(CACHE); } catch (_) {}
-  try { a && a.plan === "power" ? localStorage.setItem("eat_tier", "power") : localStorage.removeItem("eat_tier"); } catch (_) {}
+  try { a && a.plan && a.plan !== "free" && a.plan !== "solo" ? localStorage.setItem("eat_tier", a.plan) : localStorage.removeItem("eat_tier"); } catch (_) {}
 }
 
-export function applyPower(on) {
-  const r = document.documentElement.style;
+const PLANS = ["solo", "power", "household", "lux"];
+/** Colours and icon follow the plan: Solo orange, Power blue, Household green, Lux gold. */
+export function applyPlan(plan) {
+  const p = PLANS.includes(plan) ? plan : "solo";
+  const root = document.documentElement, r = root.style;
   ["accent", "deep", "tint", "light"].forEach(k => {
-    if (on) r.setProperty("--" + k, "var(--power" + (k === "accent" ? "" : "-" + k) + ")");
+    if (p !== "solo") r.setProperty("--" + k, "var(--" + p + (k === "accent" ? "" : "-" + k) + ")");
     else r.removeProperty("--" + k);
   });
-  const src = on ? "icon-power.png" : "icon-solo.png";
+  if (p === "solo") root.removeAttribute("data-plan"); else root.setAttribute("data-plan", p);
+  const src = "icon-" + p + ".png";
   document.querySelectorAll(".logo img, [data-plan-icon]").forEach(i => { if (i.getAttribute("src") !== src) i.src = src; });
   const fav = document.querySelector('link[rel="icon"]'); if (fav) fav.href = src;
 }
+export function applyPower(on) { applyPlan(on ? "power" : "solo"); }
 
 export function paintNav(a) {
   const act = document.querySelector(".nav .actions");
@@ -46,7 +51,7 @@ export function paintNav(a) {
   act.innerHTML = '<a class="nav-av" href="account.html" aria-label="Account"><span' +
     (a.photo ? ' class="photo" style="background-image:url(' + a.photo + ')"' : "") + ">" + l + "</span></a>";
   keep();
-  applyPower(a.plan === "power");
+  applyPlan(a.active ? a.plan : "solo");
 }
 
 /** Real subscription state for a signed-in user: {active, tier, trialed}. */
