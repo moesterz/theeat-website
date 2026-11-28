@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-solo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=5">
+<link rel="stylesheet" href="site.css?v=6">
 <script src="theme.js"></script>
 <style>
 html,body{height:100%}body{display:flex;flex-direction:column;min-height:100vh;overflow:hidden}
@@ -50,24 +50,24 @@ document.addEventListener("DOMContentLoaded",()=>{
 <main class="pr">
 <div class="pr-head"><div><h1>Pick your plan<span class="dot">.</span></h1><p class="lede" id="lede">Subscribe on the web, sign in on your phone. Same account, same plan.</p></div><div class="toggle" data-yearly="false" id="toggle"><span class="pill"></span><button aria-pressed="true" data-v="m">Monthly</button><button aria-pressed="false" data-v="y">Yearly</button></div></div>
 <div class="plans">
-<div class="card plan" id="solo"><div class="top"><img src="icon-solo.png" alt=""><div><div class="name">Eat Solo<span class="dot">.</span></div><div class="tag">Your week, planned, priced and listed.</div></div></div>
+<div class="card plan" id="solo"><div class="top"><img src="icon-solo.png" alt=""><div><div class="name">Eat Solo<span class="dot">.</span></div><div class="tag">Your week, planned.</div></div></div>
 <div class="price"><span class="amt" data-plan="solo">£4.99</span><span class="per" data-per>/ month</span></div>
-<ul class="perks"><li>Unlimited weekly meal plans</li><li>Shopping list split by store, with live prices</li><li>Swap and remake any meal</li><li>Cook mode, one step at a time</li><li>Cupboard staples and protein powder support</li></ul>
+<ul class="perks"><li>Unlimited weekly meal plans</li><li>Shopping list with live prices</li><li>Swap and remake any meal</li><li>Cook mode, step by step</li><li>Staples and protein powders</li></ul>
 <a class="btn btn-accent btn-lg" href="checkout.html?plan=solo" data-go="solo">Start Eat Solo</a>
 <p class="fine">7-day free trial · Cancel anytime</p></div>
-<div class="card plan power" id="power"><span class="badge">MOST POPULAR</span><div class="top"><img src="icon-power.png" alt=""><div><div class="name">Eat Power<span class="dot">.</span></div><div class="tag">Everything in Solo, plus logging and imports.</div></div></div>
+<div class="card plan power" id="power"><span class="badge">MOST POPULAR</span><div class="top"><img src="icon-power.png" alt=""><div><div class="name">Eat Power<span class="dot">.</span></div><div class="tag">Plus logging and imports.</div></div></div>
 <div class="price"><span class="amt" data-plan="power">£9.99</span><span class="per" data-per>/ month</span></div>
-<ul class="perks"><li>Everything in Solo</li><li>Photo logging: snap a meal, get its macros</li><li>Barcode scanning for packaged food</li><li>Import recipes from any link</li><li>Batch cooking and the blue Power theme</li></ul>
+<ul class="perks"><li>Everything in Solo</li><li>Photo logging with macros</li><li>Barcode scanning</li><li>Import recipes from any link</li><li>Batch cooking, Power theme</li></ul>
 <a class="btn btn-accent btn-lg" href="checkout.html?plan=power" data-go="power">Start Eat Power</a>
 <p class="fine">Billed today · Cancel anytime</p></div>
-<div class="card plan household" id="household"><div class="top"><img src="icon-household.png" alt=""><div><div class="name">Eat Household<span class="dot">.</span></div><div class="tag">Power, for up to six people at the table.</div></div></div>
+<div class="card plan household" id="household"><div class="top"><img src="icon-household.png" alt=""><div><div class="name">Eat Household<span class="dot">.</span></div><div class="tag">Power, for up to six people.</div></div></div>
 <div class="price"><span class="amt" data-plan="household">£14.99</span><span class="per" data-per>/ month</span></div>
-<ul class="perks"><li>Everything in Power</li><li>One week of meals, portioned for each person</li><li>Up to 6 profiles, each adult with their own target</li><li>Kids' versions of the same dish</li><li>One combined shopping list, checked against your budget</li></ul>
+<ul class="perks"><li>Everything in Power</li><li>Meals portioned per person</li><li>Up to 6 profiles</li><li>Kids' versions of each dish</li><li>One shared shopping list</li></ul>
 <a class="btn btn-accent btn-lg" href="checkout.html?plan=household" data-go="household">Start Eat Household</a>
 <p class="fine">Billed today · Cancel anytime</p></div>
-<div class="card plan lux" id="lux"><div class="top"><img src="icon-lux.png" alt=""><div><div class="name">Eat Lux<span class="dot">.</span></div><div class="tag">The whole of Eat, and the evening.</div></div></div>
+<div class="card plan lux" id="lux"><div class="top"><img src="icon-lux.png" alt=""><div><div class="name">Eat Lux<span class="dot">.</span></div><div class="tag">All of Eat, and the evening.</div></div></div>
 <div class="price"><span class="amt" data-plan="lux">£19.99</span><span class="per" data-per>/ month</span></div>
-<ul class="perks"><li>Everything in Household</li><li>A wine or mocktail pairing for your meals</li><li>Plating notes and technique</li><li>Occasions: a full menu for a dinner party, date night or Sunday lunch</li><li>Send the menu to your guests, and the gold Lux theme</li></ul>
+<ul class="perks"><li>Everything in Household</li><li>Wine or mocktail pairings</li><li>Plating notes and technique</li><li>Occasion menus for guests</li><li>The gold Lux theme</li></ul>
 <a class="btn btn-accent btn-lg" href="checkout.html?plan=lux" data-go="lux">Start Eat Lux</a>
 <p class="fine">Billed today · Cancel anytime</p></div>
 </div>
